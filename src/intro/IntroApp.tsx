@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CONTRACT_TYPE_LABELS, analyzeOffline } from '../engine/analyzer.ts';
 import { detectContractType, normalizePersian } from '../engine/rules.ts';
 import { SAMPLE_CONTRACTS } from '../engine/samples.ts';
-import ContractXRayCanvas from './ContractXRayCanvas.tsx';
+import JusticeScaleCanvas from './JusticeScaleCanvas.tsx';
 
 type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -219,9 +219,12 @@ export default function IntroApp() {
         </div>
       </header>
 
-      {/* FULL-BLEED INTERACTIVE X-RAY HERO */}
+      {/* FULL-BLEED INTERACTIVE JUSTICE SCALE HERO */}
       <section id="top" className="hero-full">
-        <ContractXRayCanvas />
+        <JusticeScaleCanvas
+          riskScore={heroAnalysis.riskScore}
+          findingCount={heroAnalysis.findings.length}
+        />
 
         <div className="hero-inner">
           <div className="hero-copy">
@@ -249,7 +252,7 @@ export default function IntroApp() {
             </div>
 
             <span className="canvas-hint">
-              نشانگر را روی پس‌زمینه ببرید یا کلیک کنید تا ذره‌بین و مُهر «هشدار بند!» را ببینید
+              با تغییر متن یا کلیک روی پس‌زمینه، حرکت فیزیکی «ترازوی تعادل قرارداد» را زنده ببینید
             </span>
           </div>
 

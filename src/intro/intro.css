@@ -498,11 +498,8 @@ html[data-theme-mode='system'] .mrz-tt::after {
 }
 
 .poster-seam {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ink) 0 10px,
-    #f2c56d 10px 20px
-  );
+  background: linear-gradient(180deg, var(--gold), var(--crimson), var(--gold));
+  opacity: 0.75;
 }
 
 .poster-inner {
