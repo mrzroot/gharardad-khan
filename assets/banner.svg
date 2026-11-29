@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#130f1e"/>
+      <stop offset="100%" stop-color="#221730"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0486b"/>
+      <stop offset="100%" stop-color="#f2c56d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="22" fill="url(#bg)"/>
+  <g stroke="#f2c56d" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200"/>
+  </g>
+  <text x="64" y="128" fill="#fbf5e8" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800">gharardad-khan</text>
+  <text x="64" y="176" fill="#d8cfe6" font-family="system-ui, -apple-system, sans-serif" font-size="22">Spot one-sided Persian contract clauses before you sign — offline + optional Gemini</text>
+  <text x="64" y="218" fill="#f2c56d" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="700">قراردادخوان هوشمند — کشف بندهای پرخطر اجاره‌نامه، قرارداد کار، قولنامه و سفته</text>
+  <rect x="64" y="256" width="460" height="5" rx="3" fill="url(#bar)"/>
+  <g transform="translate(1010, 160)">
+    <circle r="86" fill="#ffffff" fill-opacity="0.05" stroke="#f2c56d" stroke-opacity="0.3"/>
+    <line x1="0" y1="-44" x2="0" y2="48" stroke="#f2c56d" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-52" y1="-34" x2="52" y2="-14" stroke="#f2c56d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-24" r="6" fill="#f2c56d"/>
+    <path d="M-66 4 A18 18 0 0 0 -38 4 Z" fill="#4dd4a5"/>
+    <path d="M38 24 A18 18 0 0 0 66 24 Z" fill="#e0486b"/>
+  </g>
+</svg>

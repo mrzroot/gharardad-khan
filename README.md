@@ -1,19 +1,38 @@
-# قراردادخوان هوشمند (Gharardad Khan)
+<p align="center">
+  <img src="./assets/banner.svg" alt="gharardad-khan banner" width="100%" />
+</p>
 
-ابزار تحلیل قراردادهای روزمره ایران (اجاره‌نامه، قرارداد کار، قولنامه/مبایعه‌نامه و سفته) با موتور قوانین آفلاین و اتصال اختیاری به Gemini API.
+<p align="center">
+  <img src="https://img.shields.io/badge/release-v1.0.0-e0486b" alt="release v1.0.0" />
+  <img src="https://img.shields.io/badge/license-MIT-4dd4a5" alt="MIT license" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/offline-100%25%20browser-f2c56d" alt="100% offline" />
+</p>
 
-- **دموی آنلاین و معرفی:** https://mrzroot.github.io/gharardad-khan/
-- **ابزار مستقیم:** https://mrzroot.github.io/gharardad-khan/app/
+<p align="center">
+  <a href="https://mrzroot.github.io/gharardad-khan/">Website</a> ·
+  <a href="https://mrzroot.github.io/gharardad-khan/app/">Open Tool</a> ·
+  <a href="./README.fa.md">فارسی</a> ·
+  <a href="https://github.com/mrzroot/gharardad-khan/releases">Releases</a>
+</p>
 
-## ویژگی‌ها
-- بررسی کاملاً آفلاین و خصوصی در مرورگر (بدون نیاز به ثبت‌نام یا کلید API)
-- شناسایی ۱۹ الگوی پرخطر و ۷ بند حفاظتی جاافتاده به زبان فارسی ساده
-- ارائه متن اصلاحی پیشنهادی قابل کپی و خروجی چاپی / PDF
-- اتصال اختیاری به Gemini 2.5 Flash برای تحلیل عمیق‌تر و خواندن عکس قرارداد
+<h2 align="center">gharardad-khan · قراردادخوان هوشمند</h2>
 
-## اجرای محلی
+<p align="center">
+  Offline-first Persian contract risk analyzer for everyday Iranian contracts (leases, employment, sales agreements, and promissory notes) — with plain-Persian explanations, copyable balanced replacement clauses, and optional Gemini vision for contract photos.
+</p>
+
+## Highlights
+- **100% local & private by default:** Paste any contract text in the browser with zero server uploads and no account required.
+- **Iranian real-world legal patterns:** Detects 19 common high-risk clauses (unilateral landlord termination, major repairs shifted to tenant, eviction before deposit return, blank promissory notes, waiving social security insurance, sweeping option waivers / *کافه خیارات*, uncapped delay penalties) plus 7 missing-clause checks.
+- **Persian normalization:** Automatically normalizes Arabic `ك`/`ي`, invisible ZWNJ half-spaces, and Persian/Arabic digits before matching.
+- **Optional Gemini 2.5 Flash mode:** Bring your own API key to analyze custom wording or uploaded photos of paper contracts.
+
+## Local Development & Tests
 ```bash
 npm install
 npm test
 npm run dev
 ```
+
+> **Disclaimer:** Informational assistant only; not a substitute for a licensed attorney.
