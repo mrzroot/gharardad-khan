@@ -64,6 +64,8 @@ describe('non-contract text', () => {
     assert.equal(result.findings.length, 0);
     assert.ok(!result.summary.includes('بند پرخطر رایجی شناسایی نشد'), result.summary);
     assert.ok(result.summary.includes('شبیه قرارداد نیست'), result.summary);
+    // the UI hides the risk score for it, so a 0/100 "low risk" badge can't read as an all-clear
+    assert.equal(result.notAContract, true);
   });
 
   it('keeps the normal summary for a clean general contract', () => {
@@ -71,6 +73,7 @@ describe('non-contract text', () => {
     const result = analyzeOffline(service, 'general');
     assert.equal(result.findings.length, 0);
     assert.ok(result.summary.includes('بند پرخطر رایجی شناسایی نشد'), result.summary);
+    assert.equal(result.notAContract, false);
   });
 });
 

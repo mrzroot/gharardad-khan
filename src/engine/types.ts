@@ -25,6 +25,8 @@ export interface AnalysisResult {
   riskScore: number;
   riskLevel: 'low' | 'medium' | 'high';
   summary: string;
+  /** The offline engine found nothing that looks like a contract, so the risk score is meaningless. */
+  notAContract: boolean;
   findings: Finding[];
   missingClauses: MissingClause[];
   engineUsed: 'offline' | 'hybrid';

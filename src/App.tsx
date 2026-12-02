@@ -462,10 +462,12 @@ export default function App() {
           <section className="card">
             <div className="summary-top">
               <div className="score-block">
-                <div className={`score-badge ${result.riskLevel}`}>
-                  <span className="score-number">{toPersianDigits(result.riskScore)}/۱۰۰</span>
-                  <span className="score-caption">{RISK_LEVEL_LABELS[result.riskLevel]}</span>
-                </div>
+                {!result.notAContract && (
+                  <div className={`score-badge ${result.riskLevel}`}>
+                    <span className="score-number">{toPersianDigits(result.riskScore)}/۱۰۰</span>
+                    <span className="score-caption">{RISK_LEVEL_LABELS[result.riskLevel]}</span>
+                  </div>
+                )}
                 <div className="summary-meta">
                   <h2>
                     نتیجه تحلیل {CONTRACT_TYPE_LABELS[result.contractType]}{' '}
@@ -501,12 +503,14 @@ export default function App() {
               </div>
             </div>
 
-            <div className="progress-track" aria-hidden="true">
-              <div
-                className={`progress-fill ${result.riskLevel}`}
-                style={{ width: `${Math.max(result.riskScore, 6)}%` }}
-              />
-            </div>
+            {!result.notAContract && (
+              <div className="progress-track" aria-hidden="true">
+                <div
+                  className={`progress-fill ${result.riskLevel}`}
+                  style={{ width: `${Math.max(result.riskScore, 6)}%` }}
+                />
+              </div>
+            )}
 
             <p className="summary-text">{result.summary}</p>
 

@@ -190,6 +190,7 @@ export async function analyzeWithGemini(params: {
     summary:
       parsed.summary?.trim() ||
       buildSummary(detectedType, riskLevel, mergedFindings, mergedMissing),
+    notAContract: false,
     findings: mergedFindings,
     missingClauses: mergedMissing,
     engineUsed: 'hybrid',

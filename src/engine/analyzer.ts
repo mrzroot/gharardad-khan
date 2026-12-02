@@ -122,8 +122,9 @@ export function analyzeOffline(
   const riskScore = calculateRiskScore(findings, missingClauses);
   const riskLevel = getRiskLevel(riskScore);
   // "general" has no missing-clause checks, so unrelated text would otherwise read as a safe contract.
+  const notAContract = contractType === 'general' && findings.length === 0 && !looksLikeContract(normalized);
   const summary =
-    contractType === 'general' && findings.length === 0 && !looksLikeContract(normalized)
+    notAContract
       ? 'متن واردشده شبیه قرارداد نیست: موتور آفلاین هیچ نشانه‌ای از طرفین، تعهدات یا بندهای قراردادی در آن پیدا نکرد، پس نبودِ بند پرخطر به معنی امن بودن آن نیست. لطفاً متن کامل قرارداد را وارد کنید.'
       : buildSummary(contractType, riskLevel, findings, missingClauses);
 
@@ -132,6 +133,7 @@ export function analyzeOffline(
     riskScore,
     riskLevel,
     summary,
+    notAContract,
     findings,
     missingClauses,
     engineUsed: 'offline',
