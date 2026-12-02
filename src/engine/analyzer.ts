@@ -1,4 +1,4 @@
-import { MISSING_CLAUSE_CHECKS, RULES, detectContractType, normalizePersian } from './rules.ts';
+import { MISSING_CLAUSE_CHECKS, RULES, detectContractType, looksLikeContract, normalizePersian } from './rules.ts';
 import type { AnalysisResult, ContractType, Finding, MissingClause } from './types.ts';
 
 const SEVERITY_ORDER = {
@@ -121,7 +121,11 @@ export function analyzeOffline(
 
   const riskScore = calculateRiskScore(findings, missingClauses);
   const riskLevel = getRiskLevel(riskScore);
-  const summary = buildSummary(contractType, riskLevel, findings, missingClauses);
+  // "general" has no missing-clause checks, so unrelated text would otherwise read as a safe contract.
+  const summary =
+    contractType === 'general' && findings.length === 0 && !looksLikeContract(normalized)
+      ? 'متن واردشده شبیه قرارداد نیست: موتور آفلاین هیچ نشانه‌ای از طرفین، تعهدات یا بندهای قراردادی در آن پیدا نکرد، پس نبودِ بند پرخطر به معنی امن بودن آن نیست. لطفاً متن کامل قرارداد را وارد کنید.'
+      : buildSummary(contractType, riskLevel, findings, missingClauses);
 
   return {
     contractType,

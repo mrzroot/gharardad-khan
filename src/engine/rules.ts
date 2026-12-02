@@ -129,6 +129,16 @@ export function detectContractType(text: string): ContractType {
   return bestScore >= 2 ? bestType : 'general';
 }
 
+const CONTRACT_MARKERS = /قرارداد|توافق\s*نامه|طرفین|طرف\s*(?:اول|دوم)|تعهد|ماده\s*\d|تبصره/;
+
+export function looksLikeContract(text: string): boolean {
+  const normalized = normalizePersian(text);
+  return (
+    CONTRACT_MARKERS.test(normalized) ||
+    Object.values(TYPE_KEYWORDS).some((patterns) => patterns.some((pattern) => pattern.test(normalized)))
+  );
+}
+
 export const RULES: ContractRule[] = [
   {
     id: 'rent-unilateral-termination',

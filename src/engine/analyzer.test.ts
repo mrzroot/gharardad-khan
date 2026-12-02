@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { analyzeOffline } from './analyzer.ts';
+import { analyzeWithGemini } from './gemini.ts';
 import { detectContractType, normalizePersian } from './rules.ts';
 import { SAMPLE_CONTRACTS } from './samples.ts';
 
@@ -53,5 +54,45 @@ describe('analyzeOffline', () => {
     assert.equal(result.riskLevel, 'low');
     assert.equal(result.findings.length, 0);
     assert.equal(result.missingClauses.length, 0);
+  });
+});
+
+describe('non-contract text', () => {
+  it('does not report unrelated text as a safe general contract', () => {
+    const recipe = 'برای پختن کیک، تخم مرغ و شکر را هم بزنید و آرد را کم کم اضافه کنید. سپس سی دقیقه در فر بپزید.';
+    const result = analyzeOffline(recipe, 'general');
+    assert.equal(result.findings.length, 0);
+    assert.ok(!result.summary.includes('بند پرخطر رایجی شناسایی نشد'), result.summary);
+    assert.ok(result.summary.includes('شبیه قرارداد نیست'), result.summary);
+  });
+
+  it('keeps the normal summary for a clean general contract', () => {
+    const service = 'قرارداد ارائه خدمات بین طرف اول و طرف دوم با مدت شش ماه منعقد شد و طرفین متعهد به انجام آن هستند.';
+    const result = analyzeOffline(service, 'general');
+    assert.equal(result.findings.length, 0);
+    assert.ok(result.summary.includes('بند پرخطر رایجی شناسایی نشد'), result.summary);
+  });
+});
+
+describe('analyzeWithGemini', () => {
+  it('sends the API key in the x-goog-api-key header, not in the URL', async () => {
+    const realFetch = globalThis.fetch;
+    let calledUrl = '';
+    let calledHeaders: Record<string, string> = {};
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      calledUrl = String(url);
+      calledHeaders = init.headers as Record<string, string>;
+      const text = JSON.stringify({ contractType: 'general', summary: 'ok', findings: [], missingClauses: [] });
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
+    }) as typeof fetch;
+    try {
+      await analyzeWithGemini({ apiKey: ' test-key-123 ', text: 'قرارداد', contractType: 'general' });
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    assert.ok(!calledUrl.includes('test-key-123'), calledUrl);
+    assert.ok(!calledUrl.includes('key='), calledUrl);
+    assert.ok(calledUrl.endsWith('/models/gemini-2.5-flash:generateContent'), calledUrl);
+    assert.equal(calledHeaders['x-goog-api-key'], 'test-key-123');
   });
 });
