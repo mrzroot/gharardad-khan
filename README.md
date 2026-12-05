@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="gharardad-khan banner" width="100%" />
+  <a href="https://mrzroot.github.io/gharardad-khan/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="Gharardad Khan (قراردادخوان هوشمند): Persian contract risk analyzer" width="100%"></picture></a>
 </p>
 
 <p align="center">
