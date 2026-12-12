@@ -219,6 +219,7 @@ export default function IntroApp() {
         </div>
       </header>
 
+      <main>
       {/* FULL-BLEED INTERACTIVE JUSTICE SCALE HERO */}
       <section id="top" className="hero-full">
         <JusticeScaleCanvas
@@ -346,7 +347,7 @@ export default function IntroApp() {
         </div>
       </section>
 
-      <main className="container">
+      <div className="container">
         <section id="persian" className="sec rv">
           <h2 className="sec-h">آزمایشگاه نرمال‌سازی فارسی</h2>
           <p className="sec-p">
@@ -369,20 +370,21 @@ export default function IntroApp() {
               type="text"
               className="wb-textarea"
               style={{ minHeight: 'auto' }}
+              aria-label="متن فارسی برای یکدست‌سازی"
               value={persianText}
               onChange={(e) => setPersianText(e.target.value)}
             />
             <div className="pipeline-3">
               <div className="stage-box">
-                <h4>۱. نویسه‌های پنهان در ورودی</h4>
+                <h3>۱. نویسه‌های پنهان در ورودی</h3>
                 <div>{revealHidden(persianText)}</div>
               </div>
               <div className="stage-box">
-                <h4>۲. متن یکدست‌شده</h4>
+                <h3>۲. متن یکدست‌شده</h3>
                 <div>{persianAnalysis.normalized || '—'}</div>
               </div>
               <div className="stage-box">
-                <h4>۳. تشخیص موتور ({CONTRACT_TYPE_LABELS[persianAnalysis.contractType]})</h4>
+                <h3>۳. تشخیص موتور ({CONTRACT_TYPE_LABELS[persianAnalysis.contractType]})</h3>
                 <div>
                   {persianAnalysis.analysis.findings.map((f) => f.title).join(' · ') || 'بدون هشدار'}
                 </div>
@@ -477,6 +479,7 @@ export default function IntroApp() {
             </details>
           </div>
         </section>
+      </div>
       </main>
 
       <footer className="footer">
